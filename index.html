@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>힘내라 권대리 - 고객 지원</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+          'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        line-height: 1.6;
+        color: #1d1d1f;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+
+      .header {
+        background: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .app-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+      }
+
+      .app-name {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1d1d1f;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        color: #1d1d1f;
+        text-decoration: none;
+        font-size: 16px;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #667eea;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 100px auto 40px;
+        padding: 20px;
+      }
+
+      .hero {
+        background: white;
+        border-radius: 20px;
+        padding: 60px 40px;
+        text-align: center;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero h1 {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        font-size: 20px;
+        color: #6e6e73;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .section {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        color: #1d1d1f;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .contact-card {
+        background: #f5f5f7;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .contact-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 28px;
+      }
+
+      .contact-card h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #1d1d1f;
+      }
+
+      .contact-card p {
+        color: #6e6e73;
+        margin-bottom: 15px;
+      }
+
+      .contact-card a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .faq-item {
+        background: #f5f5f7;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .faq-item:hover {
+        background: #e8e8ed;
+      }
+
+      .faq-question {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1d1d1f;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .faq-arrow {
+        transition: transform 0.3s;
+        color: #667eea;
+      }
+
+      .faq-item.active .faq-arrow {
+        transform: rotate(180deg);
+      }
+
+      .faq-answer {
+        margin-top: 15px;
+        color: #6e6e73;
+        display: none;
+        animation: fadeIn 0.3s;
+      }
+
+      .faq-item.active .faq-answer {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .troubleshoot-list {
+        list-style: none;
+      }
+
+      .troubleshoot-list li {
+        background: #f5f5f7;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .troubleshoot-number {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .troubleshoot-content h4 {
+        font-size: 18px;
+        margin-bottom: 8px;
+        color: #1d1d1f;
+      }
+
+      .troubleshoot-content p {
+        color: #6e6e73;
+      }
+
+      .developer-message {
+        background: linear-gradient(135deg, #f5f5f7 0%, #e8e8ed 100%);
+        border-radius: 12px;
+        padding: 30px;
+        margin-top: 30px;
+        border-left: 4px solid #667eea;
+      }
+
+      .developer-message h3 {
+        color: #1d1d1f;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .developer-message p {
+        color: #6e6e73;
+        line-height: 1.8;
+      }
+
+      .footer {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .footer-links a:hover {
+        text-decoration: underline;
+      }
+
+      .copyright {
+        color: #6e6e73;
+        font-size: 14px;
+      }
+
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .hero h1 {
+          font-size: 36px;
+        }
+
+        .hero p {
+          font-size: 18px;
+        }
+
+        .section {
+          padding: 30px 20px;
+        }
+
+        .container {
+          margin-top: 120px;
+        }
+      }
+
+      .highlight {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <div class="app-icon">🎭</div>
+          <div class="app-name">힘내라 권대리</div>
+        </div>
+        <nav class="nav-links">
+          <a href="#contact">문의하기</a>
+          <a href="#faq">자주 묻는 질문</a>
+          <a href="#troubleshoot">문제 해결</a>
+          <a href="#privacy">개인정보처리방침</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="hero">
+        <h1>힘내라 권대리 고객 지원</h1>
+        <p>
+          AI가 만드는 무한한 스토리, 당신의 선택마다 완전히 다른 전개가
+          펼쳐집니다. HP·스트레스·피로도를 관리하며 오늘도 '생존'하세요!
+        </p>
+      </div>
+
+      <section id="contact" class="section">
+        <h2 class="section-title">문의하기</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3>이메일 문의</h3>
+            <p>평일 기준 72시간 이내 답변</p>
+            <a href="mailto:gwonmorussu@gmail.com">gwonmorussu@gmail.com</a>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">🐛</div>
+            <h3>버그 신고</h3>
+            <p>앱 사용 중 발견한 오류를 알려주세요</p>
+            <a
+              href="mailto:gwonmorussu@gmail.com?subject=[힘내라 권대리] 버그 신고"
+              >버그 신고하기 →</a
+            >
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">💡</div>
+            <h3>기능 제안</h3>
+            <p>더 나은 서비스를 위한 아이디어</p>
+            <a
+              href="mailto:gwonmorussu@gmail.com?subject=[힘내라 권대리] 기능 제안"
+              >제안하기 →</a
+            >
+          </div>
+        </div>
+
+        <div class="developer-message">
+          <h3>💜 개발자 한마디</h3>
+          <p>
+            안녕하세요, 개발자 권모루쑤입니다.<br /><br />
+            "오늘도 출근... 또 회의..."<br />
+            매일 반복되는 직장생활, 게임으로라도 대리만족하고 싶어서
+            만들었어요.<br />
+            일상에 작은 재미를 드리고자 시작한 프로젝트로, 지속적인 개선과<br />
+            오랜 시간 혼자 준비한 첫 게임입니다.<br />
+            버그나 아이디어가 있다면 언제든 알려주세요.
+          </p>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <h2 class="section-title">자주 묻는 질문</h2>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>힘내라 권대리는 무료인가요?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            네, 힘내라 권대리는 완전 무료 서비스입니다. 광고나 유료 결제 없이
+            모든 기능을 무제한으로 이용하실 수 있습니다.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>생성한 데이터는 어디에 저장되나요?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            생성한 데이터는 안전한 클라우드 서버(AWS)에 저장됩니다. '내
+            에피소드' 메뉴에서 언제든지 확인하실 수 있으며, 원하지 않는 데이터는
+            삭제도 가능합니다.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>데이터 생성에 제한이 있나요?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            포인트 시스템을 통해 데이터를 생성합니다. 매일 출석체크로 무료
+            포인트를 받을 수 있으며, 포인트가 있는 한 제한 없이 데이터를 생성할
+            수 있습니다.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>포인트는 어떻게 얻나요?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            • 신규 가입 보너스: 200포인트<br />
+            • 매일 출석체크: 100포인트<br />
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>개인정보는 안전한가요?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            소셜 로그인을 통해 최소한의 정보(닉네임, 소셜 ID)만 수집하며, 모든
+            데이터는 암호화되어 안전하게 관리됩니다. 자세한 내용은
+            개인정보처리방침을 확인해 주세요.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>회원 탈퇴는 어떻게 하나요?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            앱 내 [내 정보 > 회원탈퇴] 메뉴에서 즉시 탈퇴가 가능합니다. 탈퇴 시
+            모든 개인정보는 즉시 삭제되며, 생성한 데이터는 익명화 처리됩니다.
+          </div>
+        </div>
+      </section>
+
+      <section id="troubleshoot" class="section">
+        <h2 class="section-title">문제 해결</h2>
+
+        <ul class="troubleshoot-list">
+          <li>
+            <div class="troubleshoot-number">1</div>
+            <div class="troubleshoot-content">
+              <h4>카카오 로그인이 안 돼요</h4>
+              <p>
+                카카오톡 앱이 최신 버전인지 확인해 주세요. 그래도 안 되면
+                카카오톡 설정에서 '힘내라 권대리' 연결을 해제하고 다시 로그인해
+                보세요.
+              </p>
+            </div>
+          </li>
+
+          <li>
+            <div class="troubleshoot-number">2</div>
+            <div class="troubleshoot-content">
+              <h4>데이터가 생성되지 않아요</h4>
+              <p>
+                포인트가 충분한지 확인해 주세요. 네트워크 연결이 불안정한
+                경우에도 생성이 실패할 수 있습니다.
+              </p>
+            </div>
+          </li>
+
+          <li>
+            <div class="troubleshoot-number">3</div>
+            <div class="troubleshoot-content">
+              <h4>앱이 자주 종료돼요</h4>
+              <p>
+                앱을 최신 버전으로 업데이트해 주세요. 기기 저장 공간이 부족한
+                경우에도 문제가 발생할 수 있습니다.
+              </p>
+            </div>
+          </li>
+
+          <li>
+            <div class="troubleshoot-number">4</div>
+            <div class="troubleshoot-content">
+              <h4>포인트가 사라졌어요</h4>
+              <p>
+                포인트 내역에서 사용 기록을 확인해 주세요. 문제가 있다면 사용자
+                ID와 함께 문의해 주시면 확인해 드리겠습니다.
+              </p>
+            </div>
+          </li>
+
+          <li>
+            <div class="troubleshoot-number">5</div>
+            <div class="troubleshoot-content">
+              <h4>기타 문제</h4>
+              <p>
+                위 방법으로 해결되지 않는 문제는 gwonmorussu@gmail.com으로 기기
+                정보와 함께 문의해 주세요.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="privacy" class="section">
+        <h2 class="section-title">개인정보 및 약관</h2>
+        <p style="color: #6e6e73; margin-bottom: 20px">
+          힘내라 권대리는 사용자의 개인정보를 소중히 여기며, 관련 법령에 따라
+          안전하게 관리하고 있습니다.
+        </p>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap">
+          <a
+            href="https://gwonmorussu.github.io/privacy-policy-kwondaeri"
+            class="btn"
+            >개인정보처리방침 보기</a
+          >
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-links">
+          <a href="mailto:gwonmorussu@gmail.com">이메일 문의</a>
+          <a href="https://gwonmorussu.github.io/privacy-policy-kwondaeri/"
+            >개인정보처리방침</a
+          >
+        </div>
+        <p class="copyright">
+          © 2025 권모루쑤. All rights reserved.<br />
+          힘내라 권대리 - HP·스트레스·피로도를 관리하며 오늘도 '생존'하세요!
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      function toggleFaq(element) {
+        element.classList.toggle('active')
+      }
+
+      // 부드러운 스크롤
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault()
+          const target = document.querySelector(this.getAttribute('href'))
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start',
+            })
+          }
+        })
+      })
+    </script>
+  </body>
+</html>
